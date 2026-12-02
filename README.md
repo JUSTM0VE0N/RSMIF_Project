@@ -4,9 +4,7 @@
 
 **A research-oriented collection of remote sensing image fusion implementations, experimental utilities, and research resources.**
 
-[![GitHub stars](https://img.shields.io/github/stars/JUSTM0VE0N/RSMIF_Project?style=social)](https://github.com/JUSTM0VE0N/RSMIF_Project) [![License][![Views](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FJUSTM0VE0N%2FRSMIF_Project&label=Views&icon=github&color=%230a58ca&message=&style=flat&tz=Asia%2FShanghai)](https://hitscounter.dev/)
-
-> Visitor statistics since December 2, 2026.
+[![GitHub stars](https://img.shields.io/github/stars/JUSTM0VE0N/RSMIF_Project?style=social)](https://github.com/JUSTM0VE0N/RSMIF_Project) [![License][![Views][![Visitors](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FJUSTM0VE0N%2FRSMIF_Project&label=Visitors&icon=github&color=%230a58ca&message=&style=flat&tz=Asia%2FShanghai)](https://hitscounter.dev/)
 
 ------------------------------------------------------------------------
 
