@@ -1,243 +1,403 @@
-# RSMIF Project - Remote Sensing Multimodal Image Fusion Research Collection
+# RSMIF Project
 
-## 📋 A Flexible and Extensible Project for Remote Sensing Multimodal Image Fusion
+## Remote Sensing Multimodal Image Fusion
 
-### 🆕 RAMSF (TGRS 2025) [![GitHub Repo stars](https://img.shields.io/github/stars/JUSTM0VE0N/RAMSF?style=social)](https://github.com/JUSTM0VE0N/RAMSF)
-**A Novel Generic Framework for Optical Remote Sensing Multimodal Spatial¨CSpectral Fusion**
-<br>
-<img src="charts/RAMSF/schematic.png" align=center />
+**A research-oriented collection of remote sensing image fusion implementations, experimental utilities, and research resources.**
 
-**Highlights:**
-- Generic framework for multiple fusion tasks with robust generalization
-- Supports multispectral, hyperspectral, and SAR-optical fusion
-- Advanced detail reconstruction and feature alignment
+[![GitHub stars](https://img.shields.io/github/stars/JUSTM0VE0N/RSMIF_Project?style=social)](https://github.com/JUSTM0VE0N/RSMIF_Project) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Visitors](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FJUSTM0VE0N%2FRSMIF_Project&label=Visitors&icon=github&color=%230a58ca&message=&style=flat&tz=Asia%2FShanghai)](https://hitscounter.dev/)
 
-**Model Location:** `models/`
+------------------------------------------------------------------------
 
-### 🌟 CF2N (GSIS 2024) [![GitHub Repo stars](https://img.shields.io/github/stars/JUSTM0VE0N/CF2N?style=social)](https://github.com/JUSTM0VE0N/CF2N)
-**A Novel Cross Fusion Model with Fine-grained Detail Reconstruction**
-<br>
-<img src="charts/CF2N/framework.png" align=center />
+## Overview
 
-**Highlights:**
-- Frequency-spectral dual domain cross fusion network
-- Fine-grained detail reconstruction for pan-sharpening
-- High frequency-spectral fidelity results
+RSMIF Project is a research code repository for remote sensing multimodal image fusion. It brings together model implementations, data-processing utilities, evaluation tools, and research resources used in multispectral and hyperspectral image fusion.
 
-**Code Location:** `models/`
+The repository is organized into two main model collections:
 
-### 🏭 MMAPP (JSTARS 2024) [![GitHub Repo stars](https://img.shields.io/github/stars/JUSTM0VE0N/MMAPP?style=social)](https://github.com/JUSTM0VE0N/MMAPP)
-**Multi-branch and Multi-scale Adaptive Progressive Pyramid Network**
-<br>
-<img src="charts/MMAPP/framework.png" align=center />
-#### The AEIM in each branch:
-<br>
-<img src="charts/MMAPP/AEIMs.png" align=center />
+- **MSIP — Multispectral Image Fusion:** multispectral image fusion implementations and related network code.
+- **HSIP — Hyperspectral Image Fusion:** hyperspectral image fusion and pansharpening implementations, including several independently maintained research projects.
 
-**Highlights:**
-- Multi-branch pyramid structure with adaptive modules
-- Specialized AEIMs for different branches
-- Excellent efficiency-performance balance
+The repository also contains a shared training/testing code path, network modules, dataset documentation, checkpoint notes, and figures associated with selected publications.
 
-**Code Location:** `models/`
+> **Implementation scope.** The repository is a collection of research implementations rather than a claim that every method uses one unified training pipeline. Some subprojects have their own dependencies, configurations, and entry points. Check the documentation of each method before running it.
 
-### ⚡ RSANet (JSTARS 2023) [![GitHub Repo stars](https://img.shields.io/github/stars/JUSTM0VE0N/RSANet?style=social)](https://github.com/JUSTM0VE0N/RSANet)
-**Recursive Self-Attention Modules-Based Network**
+## Contents
 
-**Highlights:**
-- Efficient recursive self-attention with minimal parameters
-- Global-to-local strategy for spatial-spectral similarity extraction
-- State-of-the-art performance in remote sensing image fusion
+- [Model Zoo](#model-zoo)
+- [Repository Structure](#repository-structure)
+- [Installation](#installation)
+- [Training and Testing](#training-and-testing)
+- [Datasets](#datasets)
+- [Evaluation](#evaluation)
+- [Checkpoints](#checkpoints)
+- [Publications](#publications)
+- [Citation and License](#citation-and-license)
+- [Contact](#contact)
 
-**Code Location:** `models/`
+------------------------------------------------------------------------
 
-## 🎯 Abstract
+## Model Zoo
 
-This collection presents advanced methods for remote sensing image fusion, addressing the critical challenge of integrating heterogeneous remote sensing data to obtain high-resolution multispectral images while preserving both spatial details and spectral fidelity.
+### Multispectral Image Fusion (MSIP)
 
-**Key Innovations:**
-- Advanced handling of heterogeneity between source images
-- Sophisticated detail reconstruction in frequency and spatial domains
-- Multi-scale feature integration with adaptive mechanisms
-- Improved spatial-spectral alignment for reduced distortion
-- Enhanced generalization across different fusion tasks
+The MSIP directory contains the following source files. The table distinguishes source-file availability from confirmed publication metadata; a filename alone should not be interpreted as proof that a file is a complete, independently runnable model.
 
-## 🏗️ Method Overview
+For the complete source inventory and model-documentation conventions, see [models/MSIP/README.md](models/MSIP/README.md).
 
-### RAMSF Framework Architecture
+### Hyperspectral Image Fusion (HSIP)
 
-**Components:**
-- **LHSDR**: Estimates joint spatial degradation and derives salient details
-- **CSFPA**: Establishes coordinate-mode relations for accurate feature alignment
 
-### CF2N Architecture
+See [models/HSIP/README.md](models/HSIP/README.md) for project-specific notes.
 
-**Components:**
-- **FD2R**: Adaptive weighted fusion of frequency details
-- **FSCF**: Interactive cross fusion between frequency and spectral domains
+### Related publication figures
 
-### MMAPP Structure
+The `charts/` directory contains figures for methods. Figure availability does not necessarily mean that the corresponding complete source implementation is present in the current model directories. See [Publications](#publications) and the source inventory before assuming code availability.
 
-**Adaptive Extraction and Integration Modules (AEIMs):**
-- Texture shrinkage adaptive module for PAN branch
-- Spectral information consistency module for MS branch
-- Adaptive fusion module for Fusion branch
+------------------------------------------------------------------------
 
-### RSANet Core Module
+## Selected Research Methods
 
-**Features:**
-- Global-to-local strategy for capturing interdependencies
-- Simultaneous consideration of spatial and spectral information
-- Focus on mutual information between spectral and spatial dimensions
+| Method     | Paper Title                                                                                                                                                    | Journal                                                                          |
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| **MMAPP**  | [MMAPP: Multi-branch and Multi-scale Adaptive Progressive Pyramid Network for Multispectral Image Pansharpening](https://doi.org/10.1109/JSTARS.2024.3490755)  | IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing |
+| **RSANet** | [Recursive Self-Attention Modules-Based Network for Panchromatic and Multispectral Image Fusion](https://doi.org/10.1109/JSTARS.2023.3327167)                  | IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing |
+| **CF2N**   | [A novel cross fusion model with fine-grained detail reconstruction for remote sensing image pan-sharpening](https://doi.org/10.1080/10095020.2024.2416899)    | Geo-spatial Information Science                                                  |
+| **RAMSF**  | [RAMSF: A Novel Generic Framework for Optical Remote Sensing Multimodal Spatial-Spectral Fusion](https://doi.org/10.1109/TGRS.2025.3552937)                    | IEEE Transactions on Geoscience and Remote Sensing                               |
+| **UDPE**   | [Revisiting detail injection models for remote sensing multimodal image fusion via prior-consistent refinement](https://doi.org/10.1080/10095020.2026.2694245) | Geo-spatial Information Science                                                  |
+| **UCLN**   | [Interpretable pan-sharpening via explicit spatial-spectral closed-loop priors](https://doi.org/10.1016/j.patcog.2026.114301)                                  | Pattern Recognition                                                              |
+| **DAMoE**  | [Prior-guided multi-domain mixture-of-experts for multimodal Earth observation data gaps](https://doi.org/10.1016/j.isprsjprs.2026.06.034)                     | ISPRS Journal of Photogrammetry and Remote Sensing                               |
+| **OCSC**   | [Unified Hyperspectral Fusion in Earth Observation: An observation-conditioned semantic closed-loop framework](https://doi.org/10.1109/MGRS.2026.3743303)      | IEEE Geoscience and Remote Sensing Magazine                                      |
+| **SDSI-Net**   | [---]()      | ---                                     |
 
-## 🚀 Quick Start
+## Repository Structure
 
-### Environment Setup
+``` text
+RSMIF_Project/
+├── README.md
+├── LICENSE
+├── requirements.yaml
+├── option.yml
+├── train.py
+├── test.py
+│
+├── models/
+│   ├── README.md
+│   ├── MSIP/
+│   └── HSIP/
+│
+├── modules/                 # Shared or reusable network modules
+├── data/                    # Data-loading code
+├── datasets/                # Dataset notes and local dataset location
+├── checkpoints/              # Checkpoint documentation and local weights
+├── solver/                  # Shared training/testing solver code
+├── utils/                   # Utilities and evaluation functions
+└── charts/                  # Architecture and research figures
+```
 
-```bash
-# For project
-cd RSMIF
+| Path                | Purpose                                            |
+|:--------------------|:---------------------------------------------------|
+| `models/MSIP/`      | Multispectral fusion source files                  |
+| `models/HSIP/`      | Hyperspectral fusion subprojects                   |
+| `modules/`          | Reusable network modules                           |
+| `data/`             | Data-loading code                                  |
+| `datasets/`         | Dataset documentation and local data location      |
+| `checkpoints/`      | Checkpoint documentation and local model weights   |
+| `solver/`           | Shared training and testing solver implementations |
+| `utils/`            | General utilities and evaluation functions         |
+| `charts/`           | Network architecture and research figures          |
+| `option.yml`        | Example configuration for the shared runner        |
+| `requirements.yaml` | Recorded Conda environment specification           |
 
-# Install dependencies using pip
-pip install -r requirements.yaml
+------------------------------------------------------------------------
 
-# Or using conda (for RSMIF)
+## Installation
+
+### Environment recorded in this repository
+
+The current `requirements.yaml` records a legacy Linux environment with Python 3.7.16, PyTorch 1.11.0+cu113, and torchvision 0.12.0+cu113. The environment name is `PS`.
+
+On a compatible Linux machine, the intended environment-creation commands are:
+
+``` bash
+git clone https://github.com/JUSTM0VE0N/RSMIF_Project.git
+cd RSMIF_Project
+
 conda env create -f requirements.yaml
+conda activate PS
 ```
 
-### Training
+**Portability note:** The current environment export contains Linux-specific packages and a machine-specific `prefix` entry. It is not a portable Windows environment specification. If Conda reports a prefix or platform conflict on another machine, create a clean environment file for that platform rather than assuming this export is cross-platform.
 
-You can easily integrate your methodology into our framework.
-```bash
-$ cd RSMIF
-# An example command for training
-$ python train.py --option_path option.yml
+**Compatibility note:** Several HSIP subprojects include their own `requirements.txt` or use independent dependencies. Their local requirements and original instructions take precedence over the shared environment when they conflict.
+
+------------------------------------------------------------------------
+
+## Training and Testing
+
+The repository contains shared entry scripts:
+
+- `train.py` calls `solver.solver.Solver`.
+- `test.py` calls `solver.testsolver.Testsolver`.
+- Both scripts accept `--option_path`; the default is `option.yml`.
+
+The command pattern is:
+
+``` bash
+# Training
+python train.py --option_path option.yml
+
+# Testing
+python test.py --option_path option.yml
 ```
 
-During the training, tensorboard logs are saved under the experiments directory. To run the tensorboard:
+### Important integration note
 
-```bash
-$ cd ./logs
-$ tensorboard --logdir=. --bind_all
-```
-The TensorBoard visualization includes:
-- Metric curves for performance monitoring
-- Feature map visualization
-- Loss progression tracking
+These commands are entry points for the shared runner, not universal commands for every model in `models/MSIP/` and `models/HSIP/`.
 
+The current shared solver resolves a model through the `models.<model_name>` import path and expects a `Network` class. The example `option.yml` selects `CF2N` and uses local WV-III dataset paths. Before running it, verify that:
 
-### Testing
-**Note:** With only batch size 1 is recomended. 
-```bash
-$ cd ./
+1.  The selected model is registered at the import path expected by the solver.
+2.  The model exposes the constructor and `Network` interface expected by the solver.
+3.  Dataset paths and file names match the local data.
+4.  The selected RR/FR protocol and test settings match the experiment.
+5.  The model-specific dependencies are installed.
 
-# An example command for testing
-$ python test.py --option_path option.yml
-```
+The current directory organization places the MSIP and HSIP source files in subdirectories. Therefore, do not assume that the legacy example configuration runs unchanged with every source file. Independently maintained HSIP projects should be run according to their own README and scripts.
 
-# 📡 Datasets
+### TensorBoard
 
-## Primary Data Sources
+If an experiment writes TensorBoard events, launch TensorBoard with the corresponding log directory:
 
-| Data Type | Data Source | Link |
-|-----------|-------------|------|
-| Multispectral Data | PanCollection | [Link](https://github.com/liangjiandeng/PanCollection) |
-| Hyperspectral Data | HyperPanCollection | [Link](https://github.com/liangjiandeng/HyperPanCollection) |
-| SAR-Optical Data | SEN2MS-CR | [Link](https://patricktum.github.io/cloud_removal/sen12mscr/) |
-
-## Method Compatibility Matrix
-
-| Method | Multispectral | Hyperspectral | SAR-Optical |
-|--------|---------------|---------------|-------------|
-| RAMSF | ? | ? | ? |
-| CF2N | ? | ? | ? |
-| MMAPP | ? | ? | ? |
-| RSANet | ? | ? | ? |
-
-## Dataset Preparation
-
-### Steps
-1. Download the corresponding datasets from the provided links
-2. Follow the specific dataset preparation instructions in each project's documentation
-3. Ensure proper file structure and data formatting as required by each method
-
-# 🔥 Results and Performance
-
-## Performance Highlights
-
-| Method | Performance Highlights |
-|--------|------------------------|
-| RAMSF | Superior generalization across 10 datasets from 3 different fusion tasks |
-| CF2N | State-of-the-art results in hyperspectral and SAR-optical fusion |
-| MMAPP | Excellent balance between efficiency and performance in multispectral fusion |
-| RSANet | Minimal parameters with competitive performance for constrained application scenarios |
-
-## Efficiency Comparison
-
-| Method | Parameters | Inference Speed | Performance | Best Use Case |
-|--------|------------|-----------------|-------------|---------------|
-| RSANet | Lowest | Fast | High | Constrained environments |
-| MMAPP | Moderate | Balanced | Very High | General pan-sharpening |
-| CF2N | Higher | Good | State-of-the-art | Complex fusion tasks |
-| RAMSF | Highest | Good | State-of-the-art | Multi-task generalization |
-
-## Key Findings
-
-| Finding | Description |
-|---------|-------------|
-| Performance Superiority | All methods demonstrate superior performance over traditional approaches |
-| Scenario Adaptability | Each method offers unique advantages for specific application scenarios |
-| Task Coverage | The collection provides comprehensive coverage of remote sensing fusion tasks |
-| Efficiency Maintenance | Methods maintain high efficiency while achieving state-of-the-art results |
-
-# 📋 Citation
-
-Please cite the respective papers when using each method:
-
-**RAMSF (IEEE TGRS 2025)**
-
-```bibtex
-@ARTICLE{10934049,
-  author={Liu, Chuang and Zhang, Zhiqi and Wang, Mi},
-  journal={IEEE Transactions on Geoscience and Remote Sensing}, 
-  title={RAMSF: A Novel Generic Framework for Optical Remote Sensing Multimodal Spatial-Spectral Fusion}, 
-  year={2025},
-  volume={63},
-  number={},
-  pages={1-22},
-  doi={10.1109/TGRS.2025.3552937}}
-```
-**CF2N (Geo-spatial Information Science 2024)**
-
-```bibtex
-@article{doi:10.1080/10095020.2024.2416899,
-author = {Chuang Liu and Zhiqi Zhang and Mi Wang and Shao Xiang and Guangqi Xie},
-title = {A novel cross fusion model with fine-grained detail reconstruction for remote sensing image pan-sharpening},
-journal = {Geo-spatial Information Science},
-year = {2024},
-doi = {10.1080/10095020.2024.2416899}}
+``` bash
+tensorboard --logdir ./logs
 ```
 
-**MMAPP (IEEE JSTARS 2024)**
+Replace `./logs` with the actual output directory configured by the experiment.
 
-```bibtex
+------------------------------------------------------------------------
+
+## Datasets
+
+Datasets are not distributed as part of this repository. Obtain them from their official sources and follow the corresponding dataset and method licenses.
+
+| Data resource      | Intended data type / use                                 | Link                                                                  |
+|:-------------------|:---------------------------------------------------------|:----------------------------------------------------------------------|
+| PanCollection      | Multispectral and panchromatic image fusion benchmarks   | [GitHub](https://github.com/liangjiandeng/PanCollection)              |
+| HyperPanCollection | Hyperspectral and panchromatic image fusion resources    | [GitHub](https://github.com/liangjiandeng/HyperPanCollection)         |
+| SEN2MS-CR          | Sentinel-2 multispectral data for cloud-removal research | [Project page](https://patricktum.github.io/cloud_removal/sen12mscr/) |
+
+### Dataset preparation checklist
+
+For each experiment, document:
+
+- Dataset name and download source.
+- Sensor and band information.
+- Spatial resolution and scale ratio.
+- Training, validation, and testing splits.
+- Preprocessing and normalization procedures.
+- Reduced-resolution (RR) degradation settings, when applicable.
+- Full-resolution (FR) evaluation settings, when applicable.
+- Reference availability and evaluation metrics.
+- Any dataset-specific restrictions or license terms.
+
+Dataset directory layouts can differ between methods. Follow the relevant project configuration instead of assuming that all methods share one fixed layout.
+
+See [datasets/readme.md](datasets/readme.md) for the dataset-management notes.
+
+------------------------------------------------------------------------
+
+## Evaluation
+
+Evaluation utilities are located primarily in:
+
+``` text
+utils/
+├── metrics.py
+└── FS_index/
+    ├── HQNR.py
+    ├── my_q2n.py
+    ├── MTF.py
+    ├── MTF_pan.py
+    ├── imresize.py
+    ├── indexes_evaluation_FS.py
+    └── ...
+```
+
+Use the metric implementation and evaluation protocol specified by the corresponding method. For reproducible comparisons, report the dataset, sensor, scale, preprocessing, RR/FR protocol, metric definitions, and checkpoint-selection rule.
+
+Do not compare results produced under different protocols as if they were directly equivalent.
+
+------------------------------------------------------------------------
+
+## Checkpoints
+
+The `checkpoints/` directory is reserved for model-weight documentation and locally stored checkpoints. The repository tree may not contain pretrained weights for every method.
+
+Before using or sharing a checkpoint, record:
+
+- Model and code version.
+- Dataset and sensor.
+- RR or FR setting, if relevant.
+- Training epoch or checkpoint-selection criterion.
+- Framework and environment versions.
+- Original download/source URL and license.
+- File checksum when distributing weights.
+
+Large weights should be distributed through an appropriate release or large-file hosting mechanism rather than committed blindly to ordinary Git history.
+
+See [checkpoints/readme.md](checkpoints/readme.md).
+
+------------------------------------------------------------------------
+
+## Publications
+
+The following publications are associated with the research methods presented in this repository. Please cite the corresponding work when using a method.
+
+### MMAPP
+
+**MMAPP: Multi-branch and Multi-scale Adaptive Progressive Pyramid Network for Multispectral Image Pansharpening.**
+
+*IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing*, 2024.
+
+``` bibtex
 @ARTICLE{10741347,
   author={Zhang, Zhiqi and Liu, Chuang and Wei, Lu and Xiang, Shao},
-  journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, 
-  title={MMAPP: Multi-branch and Multi-scale Adaptive Progressive Pyramid Network for Multispectral Image Pansharpening}, 
+  journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  title={MMAPP: Multi-branch and Multi-scale Adaptive Progressive Pyramid Network for Multispectral Image Pansharpening},
   year={2024},
-  doi={10.1109/JSTARS.2024.3490755}}
+  doi={10.1109/JSTARS.2024.3490755}
+}
 ```
-**RSANet (IEEE JSTARS 2023)**
-```bibtex
+
+### RSANet
+
+**Recursive Self-Attention Modules-Based Network for Panchromatic and Multispectral Image Fusion.**
+
+*IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing*, 2023.
+
+``` bibtex
 @ARTICLE{10294268,
   author={Liu, Chuang and Wei, Lu and Zhang, Zhiqi and Feng, Xiaoxiao and Xiang, Shao},
-  journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, 
-  title={Recursive Self-Attention Modules-Based Network for Panchromatic and Multispectral Image Fusion}, 
+  journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing},
+  title={Recursive Self-Attention Modules-Based Network for Panchromatic and Multispectral Image Fusion},
   year={2023},
   volume={16},
   pages={10067-10083},
-  doi={10.1109/JSTARS.2023.3327167}}
+  doi={10.1109/JSTARS.2023.3327167}
+}
 ```
-  # 📬 Concat
-  **We welcome feedback and questions about these methods. For technical support, implementation issues, or research collaborations, please feel free to contact me (email: chuang.liu@whu.edu.cn) .**
+
+### CF2N
+
+**A novel cross fusion model with fine-grained detail reconstruction for remote sensing image pan-sharpening.**
+
+*Geo-spatial Information Science*, 2024.
+
+``` bibtex
+@article{doi:10.1080/10095020.2024.2416899,
+  author={Chuang Liu and Zhiqi Zhang and Mi Wang and Shao Xiang and Guangqi Xie},
+  title={A novel cross fusion model with fine-grained detail reconstruction for remote sensing image pan-sharpening},
+  journal={Geo-spatial Information Science},
+  year={2024},
+  doi={10.1080/10095020.2024.2416899}
+}
+```
+
+### RAMSF
+
+**RAMSF: A Novel Generic Framework for Optical Remote Sensing Multimodal Spatial-Spectral Fusion.**
+
+*IEEE Transactions on Geoscience and Remote Sensing*, 2025.
+
+``` bibtex
+@ARTICLE{10934049,
+  author={Liu, Chuang and Zhang, Zhiqi and Wang, Mi},
+  journal={IEEE Transactions on Geoscience and Remote Sensing},
+  title={RAMSF: A Novel Generic Framework for Optical Remote Sensing Multimodal Spatial-Spectral Fusion},
+  year={2025},
+  volume={63},
+  pages={1-22},
+  doi={10.1109/TGRS.2025.3552937}
+}
+```
+
+### UDPE
+
+**Revisiting detail injection models for remote sensing multimodal image fusion via prior-consistent refinement.**
+
+*Geo-spatial Information Science*, 2026.
+
+``` bibtex
+@article{liu2026udpe,
+  author={Liu, Chuang and Guo, Jianhua and Wu, Xiao and Zhang, Zhiqi and Wang, Mi and Wu, Qianyu},
+  title={Revisiting detail injection models for remote sensing multimodal image fusion via prior-consistent refinement},
+  journal={Geo-spatial Information Science},
+  year={2026},
+  doi={10.1080/10095020.2026.2694245}
+}
+```
+
+### UCLN
+
+**Interpretable pan-sharpening via explicit spatial-spectral closed-loop priors.**
+
+*Pattern Recognition*, 2026.
+
+``` bibtex
+@article{liu2026ucln,
+  author={Liu, Chuang and Zhang, Zhiqi and Ye, Zhiwei and Wu, Xiao and Wang, Mi and Guo, Jianhua},
+  title={Interpretable pan-sharpening via explicit spatial-spectral closed-loop priors},
+  journal={Pattern Recognition},
+  year={2026},
+  doi={10.1016/j.patcog.2026.114301}
+}
+```
+
+### DAMoE
+
+**Prior-guided multi-domain mixture-of-experts for multimodal Earth observation data gaps.**
+
+*ISPRS Journal of Photogrammetry and Remote Sensing*, 2026.
+
+``` bibtex
+@article{liu2026damoe,
+  author={Liu, Chuang and Pi, Yingdong and Wu, Xiao and Zhang, Zhiqi and Chen, Ru and Wang, Xinyi and Wang, Mi},
+  title={Prior-guided multi-domain mixture-of-experts for multimodal Earth observation data gaps},
+  journal={ISPRS Journal of Photogrammetry and Remote Sensing},
+  year={2026},
+  doi={10.1016/j.isprsjprs.2026.06.034}
+}
+```
+
+### OCSC
+
+**Unified Hyperspectral Fusion in Earth Observation: An observation-conditioned semantic closed-loop framework.**
+
+*IEEE Geoscience and Remote Sensing Magazine*, 2026.
+
+``` bibtex
+@article{liu2026ocsc,
+  author={Liu, Chuang and Guo, Jianhua and Wu, Xiao and Zhang, Zhiqi and Wang, Mi},
+  title={Unified Hyperspectral Fusion in Earth Observation: An observation-conditioned semantic closed-loop framework},
+  journal={IEEE Geoscience and Remote Sensing Magazine},
+  year={2026},
+  doi={10.1109/MGRS.2026.3743303}
+}
+```
+
+## Citation and License
+
+If you use a method in this repository, cite its corresponding publication and comply with the license of the relevant implementation.
+
+The top-level repository includes an Apache-2.0 license. Some independently maintained subprojects may include their own license files or attribution requirements. Check the license in the relevant subdirectory before redistribution or reuse.
+
+## Contact
+
+For questions about the repository or research collaboration:
+
+**Chuang Liu**  
+Email: <chuang.liu@whu.edu.cn>
+
+------------------------------------------------------------------------
+
+*RSMIF Project — Research resources for remote sensing multimodal image fusion.*
